@@ -1,0 +1,7 @@
+include SPEC.md NOTICE CONTRIBUTING.md CODE_OF_CONDUCT.md GOVERNANCE.md TRADEMARKS.md SECURITY.md
+recursive-include LICENSES *.txt
+recursive-include docs *.md
+recursive-include examples *.md *.rcpb
+recursive-include tests *.py *.rcpb *.hex SHA256SUMS
+recursive-include tools *.py
+include .github/workflows/ci.yml

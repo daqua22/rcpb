@@ -1,0 +1,28 @@
+RCPB — Recipe Binary Format
+
+Software and reference implementation: Apache License, Version 2.0 (LICENSE).
+Specification and other project documentation: Creative Commons Attribution 4.0
+International (LICENSES/CC-BY-4.0.txt). Attribute to "RCPB specification
+contributors" and link https://github.com/daqua22/rcpb as the source repository.
+Original recipe formulations, original generated swatches, golden vectors and
+other fixture data: CC0 1.0 Universal (LICENSES/CC0-1.0.txt).
+Test code, including fixture generators, remains Apache-2.0.
+
+Copyright holder: [TO BE SUPPLIED BY THE PROJECT FOUNDER BEFORE STABLE RELEASE].
+Lead maintainer: project founder; GitHub maintainer account: daqua22.
+Personal/legal name: [TO BE SUPPLIED BY THE PROJECT FOUNDER].
+Repository URL: https://github.com/daqua22/rcpb
+These are deliberate placeholders, not assertions of personal or corporate
+ownership. Contributors retain rights to their contributions; see GOVERNANCE.md.
+
+Example nutrition includes attributed factual label values from Organic Valley
+(gallon whole milk UPC 093966007428) and Domino/ASR (manufacturer item 400368).
+See examples/README.md for URLs, access date and selected facts. Third-party
+names and trademarks belong to their respective owners. No affiliation or
+endorsement is implied; no third-party product photographs or label images are
+included. Example costs are illustrative, not current quotations.
+
+License texts were obtained from:
+https://www.apache.org/licenses/LICENSE-2.0.txt
+https://creativecommons.org/licenses/by/4.0/legalcode.txt
+https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt
