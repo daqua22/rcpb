@@ -5,8 +5,8 @@ SPDX-License-Identifier: CC-BY-4.0
 RCPB is an independent open-format project. The project founder is the lead
 maintainer and retains final authority over the official repository, release
 signing, version designations, specification changes and registry decisions.
-Lead maintainer: project founder, using the GitHub account `daqua22`.
-Personal/legal name: [TO BE PROVIDED BY THE FOUNDER]. Official repository:
+Founder and lead maintainer: Daniil Kozar, using the GitHub account `daqua22`.
+Project licensing notices are dated December 4, 2026 (`2026-12-04`). Official repository:
 [daqua22/rcpb](https://github.com/daqua22/rcpb). No legal entity is asserted here.
 
 Contributors propose changes through reviewable patches. Maintainers seek

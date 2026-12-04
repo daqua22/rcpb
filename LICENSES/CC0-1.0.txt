@@ -119,3 +119,18 @@ express Statement of Purpose.
  d. Affirmer understands and acknowledges that Creative Commons is not a
     party to this document and has no duty or obligation with respect to
     this CC0 or use of the Work.
+
+
+RCPB PROJECT APPLICATION NOTICE
+This notice identifies the original RCPB material dedicated under the standard
+CC0 legal code above; it is not an amendment to that legal code.
+
+Affirmer: Daniil Kozar
+Dedication applied: 2026-12-04 (December 4, 2026)
+Scope: original RCPB example recipe formulations, original generated swatches,
+golden binary vectors and other original test fixture data, to the extent
+applicable rights exist. Fixture generator and test code remain Apache-2.0.
+SPDX-License-Identifier: CC0-1.0
+Repository: https://github.com/daqua22/rcpb
+This dedication does not claim or waive rights in third-party trademarks, artwork,
+standard license texts, or third-party source material. See NOTICE for attribution.

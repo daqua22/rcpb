@@ -172,8 +172,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md),
 [registry](docs/REGISTRY.md), and [release checklist](docs/RELEASE.md).
 The founder retains lead-maintainer and official-release authority. The official
 repository is [daqua22/rcpb](https://github.com/daqua22/rcpb), maintained through the
-`daqua22` account. Personal/legal identity and private contact remain explicit
-placeholders pending the founder's input. Publishing the source repository does
+`daqua22` account, by founder and lead maintainer Daniil Kozar. A private reporting
+contact remains to be supplied. Publishing the source repository does
 not designate a stable release or publish a package to a registry.
 
 Before stable v1.0: independent reader interoperability, external design/security
@@ -182,6 +182,10 @@ freeze. Compression, encryption, signatures, parallel multilingual text, regulat
 nutrition labeling and automatic import/export mappings remain future work.
 
 ## Licensing
+
+Copyright 2026 Daniil Kozar. Project licenses applied on **December 4, 2026**
+(`2026-12-04`); the original fixture and recipe data is dedicated under CC0 by
+Daniil Kozar on the same date. See the project application notices in each license file.
 
 Software, tests, tooling and workflow code: [Apache License 2.0](LICENSE).
 Specification and other project documentation: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).

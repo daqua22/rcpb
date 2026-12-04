@@ -73,5 +73,16 @@ recipe/serving nutrition declarations and whole-batch production costs are clear
 on scaling; substitutions and variations are descriptive alternatives; allergen
 propagation, regulated labels, image decoding, compression, signatures, encryption,
 parallel multilingual data, import/export adapters and non-Python ports are not
-implemented. Founder/copyright/repository/security contacts remain explicit
-placeholders as requested.
+implemented. Founder and copyright holder are now recorded as Daniil Kozar, with
+project license application date 2026-12-04. Private reporting contacts remain to
+be supplied.
+
+## First hosted run and Windows correction
+
+The [first hosted run](https://github.com/daqua22/rcpb/actions/runs/47442942022)
+passed all Linux jobs (Python 3.12–3.15), macOS tests and quality/packaging checks.
+Windows completed 189 tests successfully and failed the installed-console test:
+it looked for `rcpb.exe` beside `python.exe`, while the global Windows installation
+puts console entry points under `Scripts`. The test now obtains the scripts
+directory from `sysconfig.get_path("scripts")`. The Windows matrix job remains
+enabled; subsequent verification is recorded in GitHub Actions.

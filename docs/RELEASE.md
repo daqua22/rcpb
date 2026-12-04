@@ -14,7 +14,7 @@ Before an official stable release:
 - Run sustained coverage-guided fuzzing with structured record mutation and retain reproducers.
 - Observe hosted CI on Python 3.12–3.15 and the configured operating systems.
 - Review and freeze field/section/unit registries and checksum/golden vectors.
-- Fill the founder, copyright-holder, repository and private-contact placeholders.
+- Confirm the recorded founder, copyright-holder and repository details, and fill private-contact placeholders.
 - Review project-name availability and official branding without restricting the format.
 - Review nutrition source attribution, license boundaries, and any new contributions.
 - Build and inspect wheel/sdist, record hashes, and obtain founder release approval.

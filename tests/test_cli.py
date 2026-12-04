@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+import sysconfig
 from pathlib import Path
 
 import pytest
@@ -84,7 +85,7 @@ def test_example_preflight_does_not_partially_overwrite(tmp_path):
 
 
 def test_installed_console_entrypoint():
-    binary = Path(sys.executable).with_name("rcpb.exe" if os.name == "nt" else "rcpb")
+    binary = Path(sysconfig.get_path("scripts")) / ("rcpb.exe" if os.name == "nt" else "rcpb")
     result = subprocess.run([str(binary), "--version"], capture_output=True, text=True, check=False)
     assert result.returncode == 0 and "1.0.0rc1" in result.stdout
 

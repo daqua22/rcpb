@@ -6,7 +6,9 @@ The founder reserves the official RCPB project identity, name, and any future lo
 for identifying official project releases. No logo currently exists in this
 repository. This policy does not claim registration, legal clearance, exclusive
 rights already established, or ownership on behalf of an unnamed person/entity.
-Rights holder and official identity must be completed before public branding.
+Project founder and named holder for this policy: Daniil Kozar (`daqua22`),
+recorded December 4, 2026. Project-name availability still requires review before
+formal branding or registration.
 
 You may describe software as reading or writing the RCPB format and accurately
 state compatibility. Do not imply project endorsement, certification, or official

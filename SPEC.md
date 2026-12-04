@@ -2,7 +2,8 @@
 
 Wire version: **1.0**. Specification status: **release candidate 1**.
 SPDX-License-Identifier: CC-BY-4.0
-Attribution: RCPB specification contributors; see NOTICE and GOVERNANCE.md.
+Copyright 2026 Daniil Kozar. License applied: 2026-12-04.
+Attribution: Daniil Kozar and RCPB specification contributors; see NOTICE and GOVERNANCE.md.
 
 The words MUST, MUST NOT, SHOULD, and MAY are normative. All numbers below are
 decimal unless prefixed `0x`. All offsets are zero-based byte offsets.

@@ -394,3 +394,17 @@ public licenses.
 
 Creative Commons may be contacted at creativecommons.org.
 
+
+
+RCPB PROJECT APPLICATION NOTICE
+This notice identifies the RCPB material licensed under the standard license above;
+it is not an amendment to the standard Creative Commons legal code.
+
+Copyright 2026 Daniil Kozar
+Licensor: Daniil Kozar
+License applied: 2026-12-04 (December 4, 2026)
+Scope: SPEC.md and other RCPB project documentation, including README and guides.
+Attribution: Daniil Kozar and RCPB specification contributors.
+SPDX-License-Identifier: CC-BY-4.0
+Repository: https://github.com/daqua22/rcpb
+This notice does not claim ownership of the standard license text or third-party material.

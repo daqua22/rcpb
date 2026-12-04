@@ -1,19 +1,23 @@
 RCPB — Recipe Binary Format
 
+Copyright 2026 Daniil Kozar
+License application date: 2026-12-04 (December 4, 2026)
+
 Software and reference implementation: Apache License, Version 2.0 (LICENSE).
 Specification and other project documentation: Creative Commons Attribution 4.0
-International (LICENSES/CC-BY-4.0.txt). Attribute to "RCPB specification
-contributors" and link https://github.com/daqua22/rcpb as the source repository.
+International (LICENSES/CC-BY-4.0.txt). Attribute to "Daniil Kozar and RCPB
+specification contributors" and link https://github.com/daqua22/rcpb as the source repository.
 Original recipe formulations, original generated swatches, golden vectors and
 other fixture data: CC0 1.0 Universal (LICENSES/CC0-1.0.txt).
 Test code, including fixture generators, remains Apache-2.0.
 
-Copyright holder: [TO BE SUPPLIED BY THE PROJECT FOUNDER BEFORE STABLE RELEASE].
-Lead maintainer: project founder; GitHub maintainer account: daqua22.
-Personal/legal name: [TO BE SUPPLIED BY THE PROJECT FOUNDER].
+Copyright holder and software/documentation licensor: Daniil Kozar.
+CC0 affirmer for original fixture and recipe data: Daniil Kozar.
+Founder and lead maintainer: Daniil Kozar; GitHub account: daqua22.
 Repository URL: https://github.com/daqua22/rcpb
-These are deliberate placeholders, not assertions of personal or corporate
-ownership. Contributors retain rights to their contributions; see GOVERNANCE.md.
+These notices apply to original RCPB project work, not the standard license texts
+or third-party material. Contributors retain rights to their contributions;
+see GOVERNANCE.md. No corporate ownership or legal entity is asserted.
 
 Example nutrition includes attributed factual label values from Organic Valley
 (gallon whole milk UPC 093966007428) and Domino/ASR (manufacturer item 400368).

@@ -200,3 +200,16 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+
+RCPB PROJECT APPLICATION NOTICE
+This notice applies the standard license above to the original RCPB project work;
+it is not an amendment to the standard Apache License text.
+
+Copyright 2026 Daniil Kozar
+Licensor: Daniil Kozar
+License applied: 2026-12-04 (December 4, 2026)
+Scope: RCPB software, reference implementation, tests, tooling and workflow code.
+SPDX-License-Identifier: Apache-2.0
+Repository: https://github.com/daqua22/rcpb
+Separately licensed documentation and original fixture data are described in NOTICE.
