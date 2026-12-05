@@ -64,3 +64,20 @@ obtain founder release approval. The build does not run `npm publish`.
 
 This candidate is not an external security audit. The original release gate in
 `docs/RELEASE.md`, still applies. GitHub private vulnerability reporting is enabled; see SECURITY.md.
+
+### Protected preview checks
+
+Link the checkout to the existing `rcpb` project and verify the team before
+running authenticated tests. With the Vercel CLI authenticated:
+
+```sh
+RCPB_BASE_URL=https://<exact-rcpb-preview-host> \
+  npx vercel env run -- node tools/test-protected-preview.mjs
+```
+
+The short-lived development OIDC token is attached only to the selected preview
+origin, is never put on a command line, and is redacted from test output. Traces
+and HTML reports are disabled for protected runs. Keep Deployment Protection on.
+Local browser tests apply the same content policy as `vercel.json`, including
+external-only scripts, so small-script bundling changes cannot silently break
+navigation in production. The build disables automatic script inlining.

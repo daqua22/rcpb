@@ -21,3 +21,6 @@ playwright-report/
 .vercel/
 .taste-skill/
 shots/
+.env
+.env.*
+!.env.example

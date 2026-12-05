@@ -7,6 +7,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   server: { port: 4321, host: "127.0.0.1" },
   vite: {
+    build: { assetsInlineLimit: 0 },
     worker: { format: "es" },
     define: {
       __RCPB_REPO_ROOT__: JSON.stringify(

@@ -1,16 +1,17 @@
 import { defineConfig, devices } from "@playwright/test";
 const remote = process.env.RCPB_BASE_URL;
+const protectedRun = !!remote && !!process.env.VERCEL_OIDC_TOKEN;
 export default defineConfig({
   testDir: "./tests/browser",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : 3,
-  reporter: [["list"], ["html", { open: "never" }]],
+  reporter: protectedRun ? [["list"]] : [["list"], ["html", { open: "never" }]],
   timeout: 30000,
   use: {
     baseURL: remote ?? "http://127.0.0.1:4321",
-    trace: "retain-on-failure",
+    trace: protectedRun ? "off" : "retain-on-failure",
     screenshot: "only-on-failure",
   },
   projects: [

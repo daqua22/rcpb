@@ -1,5 +1,5 @@
 // Copyright 2026 Daniil Kozar. SPDX-License-Identifier: Apache-2.0
-import { test, expect } from "@playwright/test";
+import { test, expect, type APIRequestContext } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -14,6 +14,53 @@ const python =
     ? path.join(repo, ".venv312/bin/python")
     : "python");
 
+// Only the explicitly selected preview origin receives the short-lived local token.
+// Protected runs disable traces/report artifacts in playwright.config.ts.
+const previewToken = process.env.VERCEL_OIDC_TOKEN;
+const previewOrigin = process.env.RCPB_BASE_URL
+  ? new URL(process.env.RCPB_BASE_URL).origin
+  : null;
+const authHeaders =
+  previewToken && previewOrigin
+    ? { "x-vercel-trusted-oidc-idp-token": previewToken }
+    : {};
+const siteCSP = JSON.parse(readFileSync(path.join(repo, "vercel.json"), "utf8"))
+  .headers.find((rule: { source: string }) => rule.source === "/(.*)")
+  .headers.find(
+    (header: { key: string }) => header.key === "Content-Security-Policy",
+  ).value as string;
+test.beforeEach(async ({ context, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  await context.route("**/*", async (route) => {
+    if (previewToken && previewOrigin) {
+      const headers = { ...route.request().headers() };
+      if (new URL(route.request().url()).origin === previewOrigin)
+        headers["x-vercel-trusted-oidc-idp-token"] = previewToken;
+      else delete headers["x-vercel-trusted-oidc-idp-token"];
+      await route.continue({ headers });
+    } else if (
+      !process.env.RCPB_BASE_URL &&
+      new URL(route.request().url()).origin === origin &&
+      route.request().resourceType() === "document"
+    ) {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), "content-security-policy": siteCSP },
+      });
+    } else await route.continue();
+  });
+});
+async function getLocal(request: APIRequestContext, url: string) {
+  if (!url.startsWith("/") || url.startsWith("//"))
+    throw new Error("Expected a site-local static resource.");
+  try {
+    return await request.get(url, { headers: authHeaders });
+  } catch {
+    throw new Error(`Static resource request failed: ${url}`);
+  }
+}
+
 test("image decompression guard preserves unsafe previews without decoding them", async ({
   page,
 }) => {
@@ -26,13 +73,11 @@ test("image decompression guard preserves unsafe previews without decoding them"
   r.media = [{ ...r.media[0]!, data: new Uint8Array(png) }];
   const bytes = writeRCPB(r);
   await page.goto("/viewer/");
-  await page
-    .locator("#recipe-file")
-    .setInputFiles({
-      name: "large-pixels.rcpb",
-      mimeType: "application/octet-stream",
-      buffer: Buffer.from(bytes),
-    });
+  await page.locator("#recipe-file").setInputFiles({
+    name: "large-pixels.rcpb",
+    mimeType: "application/octet-stream",
+    buffer: Buffer.from(bytes),
+  });
   await expect(page.getByRole("status")).toContainText("Recipe opened");
   await expect(page.locator("#recipe-main")).toContainText(
     "8192 pixels per side",
@@ -288,6 +333,11 @@ test("navigation, documentation, downloads, and accessibility", async ({
     "/editor/?sample=vanilla-latte",
   ]) {
     await page.goto(pathname);
+    if (pathname === "/") {
+      await page.getByRole("button", { name: "META", exact: true }).click();
+      await expect(page.locator('[data-preview-panel="META"]')).toBeVisible();
+      await page.getByRole("button", { name: "INGR", exact: true }).click();
+    }
     if (pathname.includes("sample="))
       await expect(page.getByRole("status")).toContainText("Recipe opened");
     const result = await new AxeBuilder({ page })
@@ -308,15 +358,17 @@ test("navigation, documentation, downloads, and accessibility", async ({
       const url = href.split("#")[0]!;
       if (visited.has(url)) continue;
       visited.add(url);
-      const response = await request.get(url);
+      const response = await getLocal(request, url);
       expect(response.status(), url).toBe(200);
     }
   }
-  const download = await request.get("/downloads/SPEC.md");
+  const download = await getLocal(request, "/downloads/SPEC.md");
   expect(await download.text()).toBe(
     readFileSync(path.join(repo, "SPEC.md"), "utf8"),
   );
-  expect((await request.get("/downloads/rcpb-codec.tgz")).status()).toBe(200);
+  expect((await getLocal(request, "/downloads/rcpb-codec.tgz")).status()).toBe(
+    200,
+  );
 });
 test("responsive pages have no horizontal overflow and mobile menu is keyboard accessible", async ({
   page,
