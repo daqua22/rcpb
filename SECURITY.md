@@ -2,12 +2,11 @@
 
 SPDX-License-Identifier: CC-BY-4.0
 
-The current supported candidate is package 1.0.0rc1 / wire 1.0. No stable security
-support or response-time guarantee has been established yet. Private reporting:
-[SECURITY CONTACT TO BE SUPPLIED BY THE FOUNDER BEFORE PUBLICATION]. Enable the
-repository's private vulnerability reporting before announcing a public release.
-Until a private channel exists, do not post exploit details, personal recipe data,
-credentials or sensitive images in public issues.
+The current candidates are Python 1.0.0rc1 and TypeScript 1.0.0-rc.1 / wire 1.0. No stable security
+support or response-time guarantee has been established yet. Private reporting is enabled on GitHub:
+[Report a vulnerability privately](https://github.com/daqua22/rcpb/security/advisories/new).
+Do not post exploit details, personal recipe data, credentials or sensitive images
+in public issues.
 
 The parser treats all content as untrusted. It checks sizes before allocation,
 validates CRCs, enforces list, graph and calculation budgets, rejects unsupported required

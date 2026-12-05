@@ -1,0 +1,30 @@
+{
+  "name": "rcpb-workspace",
+  "private": true,
+  "version": "1.0.0-rc.1",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "workspaces": [
+    "packages/rcpb-ts",
+    "website"
+  ],
+  "scripts": {
+    "build:sdk": "npm run build -w @rcpb/codec",
+    "build": "npm run build:sdk && node tools/pack-sdk.mjs && npm run build -w @rcpb/website",
+    "dev": "npm run build:sdk && npm run dev -w @rcpb/website",
+    "check": "npm run build:sdk && npm run check -w @rcpb/website",
+    "test": "npm run build:sdk && node --test packages/rcpb-ts/test/*.test.mjs",
+    "test:browser": "playwright test",
+    "preview": "npm run preview -w @rcpb/website"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^24.0.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2"
+  },
+  "type": "module"
+}

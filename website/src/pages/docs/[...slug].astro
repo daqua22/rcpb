@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import {guides,docGroups} from '../../lib/docs';
+import {Content as Specification} from '../../../../SPEC.md';
+import type {GetStaticPaths} from 'astro';
+export const getStaticPaths:GetStaticPaths=()=>[
+  {params:{slug:undefined},props:{slug:'getting-started'}},
+  ...guides.map(guide=>({params:{slug:guide.slug},props:{slug:guide.slug}})),
+  {params:{slug:'specification'},props:{slug:'specification'}},
+];
+const slug=Astro.props.slug as string;
+const guide=guides.find(g=>g.slug===slug);
+const title=slug==='specification'?'Binary specification':guide!.title;
+const description=slug==='specification'?'The canonical RCPB wire 1.0 specification, rendered directly from the root SPEC.md.':guide!.description;
+const Content=guide?.Content;
+---
+<Base title={title} description={description} page="docs-page">
+  <div class="wrap docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <details class="docs-menu" open><summary>Documentation</summary><div data-doc-search>
+        <label for="docs-search" class="small-label">Find a guide</label><input id="docs-search" type="search" placeholder="Filter documentation" />
+        {docGroups.map(group=><div class="docs-group"><h2>{group}</h2>{guides.filter(g=>g.group===group).map(g=><a data-doc-link href={g.slug==='getting-started'?'/docs/':`/docs/${g.slug}/`} aria-current={slug===g.slug?'page':undefined}>{g.title}</a>)}{group==='Specification'&&<a data-doc-link href="/docs/specification/" aria-current={slug==='specification'?'page':undefined}>Complete wire specification</a>}</div>)}
+      </div></details>
+    </aside>
+    <article class="prose" aria-label={title}>
+      <div class="doc-kicker"><span>RCPB documentation</span><a href={slug==='specification'?'https://github.com/daqua22/rcpb/blob/main/SPEC.md':`https://github.com/daqua22/rcpb/tree/codex/rcpb-web-ecosystem/website/src/content/guides/${slug}.md`}>View source</a></div>
+      {slug==='specification'?<><p class="spec-source">Rendered from the repository’s canonical <a href="/downloads/SPEC.md">SPEC.md</a>. Wire 1.0 · release candidate.</p><Specification /></>:<><h1>{title}</h1><p class="doc-description">{description}</p>{Content&&<Content />}</>}
+    </article>
+  </div>
+</Base>

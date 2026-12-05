@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/dm-mono/400.css';
+import '../styles/global.css';
+interface Props {title:string;description?:string;page?:string;}
+const {title,description='RCPB is an open binary recipe format. Read the specification, use the SDKs, and open or edit recipe files locally in your browser.',page=''}=Astro.props;
+const canonical=new URL(Astro.url.pathname,'https://rcpb.kozar.dev').href;
+const nav=[['Docs','/docs/'],['Viewer','/viewer/'],['Editor','/editor/'],['Examples','/examples/']];
+---
+<!doctype html>
+<html lang="en" data-type="software" data-site-kind="software" data-radius="sharp" data-buttons="solid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="page-type" content="software" /><meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#111214" />
+    <title>{title} · RCPB</title>
+    <link rel="canonical" href={canonical} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={`${title} · RCPB`} /><meta property="og:description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" /><meta property="og:image" content="https://rcpb.kozar.dev/share.jpg" /><meta property="og:image:alt" content="The RCPB homepage with a real binary recipe preview" />
+  </head>
+  <body class:list={[page]}>
+    <!-- software; neutral charcoal / pale green; Instrument Sans + DM Mono; centred real recipe UI; restrained motion -->
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <a class="wordmark" href="/" aria-label="RCPB home">RCPB<span class="wordmark-dot" aria-hidden="true">.</span></a>
+        <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+          {nav.map(([label,href])=><a href={href} aria-current={Astro.url.pathname.startsWith(href!)?'page':undefined}>{label}</a>)}
+          <a class="github-link" href="https://github.com/daqua22/rcpb">GitHub<span class="sr-only"> repository</span></a>
+        </nav>
+        <a href="/viewer/" class="btn btn--primary nav-action">Open a recipe</a>
+        <button class="nav-toggle" aria-controls="site-navigation" aria-expanded="false" type="button">Menu</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div><a class="wordmark" href="/">RCPB<span class="wordmark-dot" aria-hidden="true">.</span></a><p>Open Recipe Binary Format</p></div>
+        <nav aria-label="Project links"><a href="/docs/specification/">Specification</a><a href="/docs/licensing/">Licenses</a><a href="/docs/contributing/">Contribute</a><a href="/docs/security/">Security</a><a href="https://github.com/daqua22/rcpb">GitHub</a></nav>
+        <p class="footer-legal">© 2026 Daniil Kozar. Wire 1.0 · release candidate. Source: Apache 2.0 · documentation: CC BY 4.0 · original fixtures: CC0.</p>
+      </div>
+    </footer>
+    <script>
+      const toggle=document.querySelector<HTMLButtonElement>('.nav-toggle');
+      const navigation=document.querySelector<HTMLElement>('#site-navigation');
+      toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));navigation?.classList.toggle('is-open',open);});
+      document.addEventListener('keydown',(event)=>{if(event.key==='Escape'&&toggle?.getAttribute('aria-expanded')==='true'){toggle.setAttribute('aria-expanded','false');navigation?.classList.remove('is-open');toggle.focus();}});
+      document.querySelectorAll<HTMLElement>('[data-doc-search]').forEach(container=>{
+        const input=container.querySelector<HTMLInputElement>('input');
+        input?.addEventListener('input',()=>{const query=input.value.toLocaleLowerCase();container.querySelectorAll<HTMLElement>('[data-doc-link]').forEach(link=>link.hidden=!link.textContent?.toLocaleLowerCase().includes(query));});
+      });
+    </script>
+  </body>
+</html>

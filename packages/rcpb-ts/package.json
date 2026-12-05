@@ -1,0 +1,15 @@
+{
+  "name": "@rcpb/codec",
+  "version": "1.0.0-rc.1",
+  "description": "Independent browser-native RCPB wire 1.0 codec and recipe calculations",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Daniil Kozar",
+  "repository": { "type": "git", "url": "https://github.com/daqua22/rcpb.git", "directory": "packages/rcpb-ts" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "src", "README.md", "LICENSE", "NOTICE", "LICENSES"],
+  "publishConfig": { "access": "public" },
+  "scripts": { "build": "tsc -p tsconfig.json", "check": "tsc -p tsconfig.json --noEmit" }
+}

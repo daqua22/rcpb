@@ -23,6 +23,33 @@ them. The tradeoff is that `.rcpb` requires a compatible reader instead of a tex
 editor. The open format and any commercial application implementing it are
 separate projects; no PrepIt dependency or application-specific account exists.
 
+## Website and TypeScript
+
+The official site source is in `website/` (Astro static pages), with local-file
+[viewer](https://rcpb.kozar.dev/viewer/), [editor](https://rcpb.kozar.dev/editor/),
+documentation and downloads. The browser-native SDK is in `packages/rcpb-ts/`.
+It implements the specification independently, without invoking Python. Both
+libraries have no runtime dependencies; the website has build dependencies.
+
+The TypeScript candidate is **1.0.0-rc.1** and is not published to npm. Build a
+local package archive with `npm run build`; see its [README](packages/rcpb-ts/README.md).
+The website is a preview candidate until deployed and verified. Domain DNS is
+managed separately. See [web development](docs/WEB_DEVELOPMENT.md) and
+[architecture](docs/WEB_ARCHITECTURE.md) for the exact limits and scope.
+
+```bash
+# Node.js 24 and Python 3.12+ with this repository installed
+npm ci
+npm run build
+npm run dev
+```
+
+Files imported by the browser tools stay in that tab. No account, upload,
+analytics, browser storage, API key or external nutrition service is required.
+Advanced records and embedded definitions remain in exports without a dedicated
+form editor. Opaque optional data is retained, and destructive unsupported edits
+are rejected. Nutrition coverage remains explicitly complete, partial or unknown.
+
 ## Install from this repository
 
 ```bash

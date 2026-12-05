@@ -1,0 +1,16 @@
+name: Format or feature proposal
+description: Propose behavior with explicit compatibility and resource limits.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and example
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Include compatibility, limits, migration impact, and conformance vectors for wire changes.
+    validations:
+      required: true
