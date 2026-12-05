@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible codec, calculation, or website problem.
+body:
+  - type: markdown
+    attributes:
+      value: "For sensitive security issues follow SECURITY.md. Never attach private recipes, personal images, or credentials."
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Minimal steps using a public example or synthetic fixture, plus the error message.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions and environment
+      description: Package version, wire version, Python or Node version, OS, browser, and deployment if relevant.
+    validations:
+      required: true

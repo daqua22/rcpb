@@ -25,3 +25,13 @@ and recipe formulations. By submitting you confirm you may make that grant. No
 copyright assignment or change to founder release authority is implied. Discuss
 third-party material and attribution before submitting it. Follow
 CODE_OF_CONDUCT.md and report security concerns through SECURITY.md.
+
+## TypeScript and website development
+
+Use Node.js 24, then `npm ci`, `npm run check`, `npm test`, and `npm run build`.
+Python interoperability tests require the reference package installed in the
+selected Python environment (`RCPB_PYTHON` can select an interpreter). Run
+`npx playwright install --with-deps chromium firefox webkit` once, then
+`npm run test:browser`. The original Python matrix remains a separate gate.
+See docs/WEB_DEVELOPMENT.md. Do not upload user recipes or screenshots containing
+private data to CI artifacts. Do not publish the npm package as part of a PR.

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import {exampleData,exampleSlugs} from '../lib/repository';
+const examples=exampleSlugs.map(exampleData);
+---
+<Base title="Recipe examples" description="Download and open the actual validated binary recipes from the RCPB reference repository." page="examples-page">
+  <section class="wrap page-intro"><p class="eyebrow">Downloads</p><h1>Recipe examples</h1><p>Open the same files used by the reference implementations. Every download is validated RCPB binary data from the repository.</p><a class="text-link" href="/downloads/examples/README.md">Read recipe and nutrition provenance</a></section>
+  <section class="wrap example-list" aria-label="Binary recipe examples">
+    {examples.map(({slug,recipe,bytes,nutrition,info})=><article class="example-row"><div><p class="small-label mono">{slug}.rcpb</p><h2>{recipe.name}</h2><p>{recipe.ingredients.length} ingredients · {recipe.servings} {recipe.servings==='1'?'serving':'servings'} · {bytes.length.toLocaleString('en-US')} bytes</p><p class="example-note">{recipe.subrecipes.length?`${recipe.subrecipes.length} embedded recipes. `:''}{recipe.allergens.length?'Allergen declarations. ':''}Energy coverage: {nutrition.total.energy?.status}.</p></div><div class="example-sections">{info.sections.map(section=><span class="mono">{section.code}</span>)}</div><div class="example-actions"><a class="btn btn--secondary" href={`/viewer/?sample=${slug}`}>Open recipe</a><a class="text-link" href={`/downloads/examples/${slug}.rcpb`} download>Download file</a></div></article>)}
+  </section>
+  <section class="wrap download-note"><h2>Libraries and conformance files</h2><p>The TypeScript SDK is available as a locally installable package archive. Python is available from the source repository. Registry publication has not happened yet.</p><div class="btn-row"><a class="btn btn--secondary" href="/downloads/rcpb-codec.tgz" download>Download TypeScript SDK</a><a class="text-link" href="https://github.com/daqua22/rcpb">Get Python source</a><a class="text-link" href="/docs/conformance/">Read conformance guide</a></div></section>
+</Base>

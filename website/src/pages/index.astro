@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import {exampleData} from '../lib/repository';
+const data=exampleData('vanilla-latte');
+const headerHex=[...data.bytes.subarray(0,40)].map(value=>value.toString(16).padStart(2,'0'));
+---
+<Base title="Open recipe files for any app" page="homepage">
+  <section class="hero" data-enter>
+    <div class="wrap hero-content">
+      <p class="eyebrow">Open specification · wire 1.0 release candidate</p>
+      <h1>Open recipe files<br />for any app.</h1>
+      <p class="hero-lead">A portable binary format for ingredients, instructions, nutrition, and sub-recipes. Build with Python or TypeScript. Keep the recipe with the file.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/viewer/">Open a recipe</a><a class="btn btn--secondary" href="/docs/">Read the docs</a></div>
+      <div class="app-frame hero-window" data-ui>
+        <div class="window-bar"><span class="file-icon" aria-hidden="true">↳</span><span>vanilla-latte.rcpb</span><span class="window-status">Checksums valid</span></div>
+        <div class="preview-grid">
+          <div class="preview-sidebar"><span class="small-label">Sections</span>{['META','INGR','STEP','NUTR'].map((code,index)=><button type="button" data-preview-tab={code} aria-pressed={index===1}>{code}</button>)}</div>
+          <div class="preview-body">
+            <div data-preview-panel="INGR"><div class="preview-heading"><h2>{data.recipe.name}</h2><span>{data.recipe.servings} serving</span></div><table class="preview-table"><thead><tr><th scope="col">Ingredient</th><th scope="col">Quantity</th></tr></thead><tbody>{data.recipe.ingredients.map(i=><tr><td>{i.name.replace(' (gallon label)','')}</td><td class="mono">{i.quantity} {i.unit}</td></tr>)}</tbody></table></div>
+            <div data-preview-panel="META" hidden><h2>{data.recipe.name}</h2><dl class="metadata-list"><dt>Recipe ID</dt><dd class="mono">{data.recipe.id}</dd><dt>Format</dt><dd>RCPB 1.0</dd><dt>Revision</dt><dd>{String(data.recipe.revision)}</dd><dt>Preparation</dt><dd>{String(data.recipe.prep_seconds)} seconds</dd></dl></div>
+            <div data-preview-panel="STEP" hidden><h2>Preparation</h2><ol class="steps-list">{data.recipe.steps.map(s=><li>{s.description}</li>)}</ol></div>
+            <div data-preview-panel="NUTR" hidden><h2>Nutrition coverage</h2><p class="body-copy">Energy: {data.nutrition.total.energy?.value} kcal known subtotal. Espresso and syrup data are missing in this file.</p><p class="muted">Open the viewer for the complete nutrient and provenance records.</p></div>
+          </div>
+        </div>
+        <div class="window-foot"><span>RCPB 1.0</span><span>{data.info.fileLength.toLocaleString('en-US')} bytes · processed locally</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="home-section" id="format">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">The format</p><h2>A recipe with a defined structure.</h2></div><a class="text-link" href="/docs/specification/">Read the specification</a></div>
+      <div class="architecture-grid">
+        <div class="format-copy"><p>RCPB starts with a 40-byte header, followed by length-delimited binary sections. Every section carries a checksum. Exact decimal quantities stay exact across implementations.</p><dl class="feature-list"><dt>One offline file</dt><dd>Ingredients, steps, images, and embedded recipes travel together.</dd><dt>Explicit nutrition</dt><dd>Source, units, and coverage accompany every known value.</dd><dt>Extensible sections</dt><dd>Unknown optional data survives supported edits and exports.</dd></dl></div>
+        <div class="binary-panel" data-ui data-visual>
+          <div class="panel-top"><span class="mono">RCPB / header</span><span>40 bytes</span></div>
+          <div class="hex-grid">{headerHex.map((byte,index)=><span class:list={[index<4?'hex-magic':'']} title={`Byte ${index}`}>{byte}</span>)}</div>
+          <dl class="binary-key"><dt class="mono">52 43 50 42</dt><dd>Magic signature: RCPB</dd><dt class="mono">01 00</dt><dd>Major 1, minor 0</dd><dt class="mono">28 00</dt><dd>Header length: 40</dd></dl>
+          <div class="section-strip">{['META','INGR','STEP','YILD'].map(code=><span>{code}</span>)}<span class="muted">+ optional</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="home-section sdk-section" id="libraries">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">For developers</p><h2>Two implementations. One wire format.</h2></div><a class="text-link" href="/docs/conformance/">Read conformance tests</a></div>
+      <div class="sdk-grid">
+        <article class="sdk-block"><div class="sdk-title"><h3>Python</h3><span class="mono">1.0.0rc1</span></div><pre><code>{`from rcpb import RCPBReader, scale_recipe\n\nrecipe = RCPBReader.read("latte.rcpb")\nscaled = scale_recipe(recipe, "2")\nprint(scaled.servings)`}</code></pre><a class="text-link" href="/docs/python/">Read the Python guide</a></article>
+        <article class="sdk-block"><div class="sdk-title"><h3>TypeScript</h3><span class="mono">1.0.0-rc.1</span></div><pre><code>{`import { readRCPB, scaleRecipe }\n  from "@rcpb/codec";\n\nconst recipe = readRCPB(bytes);\nconst scaled = scaleRecipe(recipe, "2");`}</code></pre><a class="text-link" href="/docs/typescript/">Read the TypeScript guide</a></article>
+      </div>
+      <div class="release-note"><p>RCPB is an independent open-source project led by Daniil Kozar. The format is a release candidate. npm publication, additional language libraries, and external review remain on the roadmap.</p><a class="text-link" href="/docs/releases/">Read release status</a></div>
+    </div>
+  </section>
+</Base>
+<script>
+  const tabs=[...document.querySelectorAll<HTMLButtonElement>('[data-preview-tab]')];
+  for(const tab of tabs)tab.addEventListener('click',()=>{const code=tab.dataset.previewTab;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));document.querySelectorAll<HTMLElement>('[data-preview-panel]').forEach(panel=>panel.hidden=panel.dataset.previewPanel!==code);});
+</script>

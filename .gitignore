@@ -8,3 +8,16 @@ __pycache__/
 build/
 dist/
 .DS_Store
+node_modules/
+website/dist/
+website/.astro/
+packages/rcpb-ts/dist/
+packages/rcpb-ts/LICENSE
+packages/rcpb-ts/NOTICE
+packages/rcpb-ts/LICENSES/
+artifacts/
+test-results/
+playwright-report/
+.vercel/
+.taste-skill/
+shots/
