@@ -14,7 +14,7 @@
     "build:sdk": "npm run build -w @rcpb/codec",
     "build": "npm run build:sdk && node tools/pack-sdk.mjs && npm run build -w @rcpb/website",
     "dev": "npm run build:sdk && npm run dev -w @rcpb/website",
-    "check": "npm run check -w @rcpb/codec && npm run check -w @rcpb/website",
+    "check": "npm run build:sdk && npm run check -w @rcpb/website",
     "test": "npm run build:sdk && node --test packages/rcpb-ts/test/*.test.mjs",
     "test:browser": "playwright test",
     "preview": "npm run preview -w @rcpb/website"
